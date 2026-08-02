@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced App Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        line-height: 1.6;
+        background: #f5f7fb;
+        color: #1f2937;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+      button {
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: #dbeafe;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Advanced App Demo</h1>
+      <p>This app includes user authentication, notifications, and test coverage for stability.</p>
+      <button id="notifyBtn">Send demo notification</button>
+      <p id="status" class="pill">Ready</p>
+      <script type="module">
+        import { registerUser, authenticateUser, subscribeToNotifications, broadcastNotification } from './src/app.js';
+
+        registerUser('demoUser', 'demoPass');
+        authenticateUser('demoUser', 'demoPass');
+
+        const status = document.getElementById('status');
+        const notifyBtn = document.getElementById('notifyBtn');
+
+        subscribeToNotifications((message) => {
+          status.textContent = message;
+        });
+
+        notifyBtn.addEventListener('click', () => {
+          broadcastNotification('New feature released', 'success');
+        });
+      </script>
+    </main>
+  </body>
+</html>
